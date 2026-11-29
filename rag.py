@@ -39,7 +39,7 @@ async def main():
         buffer = io.StringIO()
         with redirect_stdout(buffer):
             await crawl_and_print(urls)
-    result = rlm(contquerbuffer.getvalue(), query=sys.stdin.read())
+    result = rlm(context=buffer.getvalue(), query=sys.stdin.read())
     print(result.answer)
 
 if __name__ == "__main__":
