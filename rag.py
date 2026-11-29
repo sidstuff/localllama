@@ -9,16 +9,14 @@
 import dspy
 from typing import List
 
-dspy.settings.configure(dspy.LM("openai/inkling-2-mini", api_base="http://dietpi:9931/v1", api_key="", model_type='chat', cache=False))
+dspy.settings.configure(
+    dspy.LM("openai/inkling-2-mini",
+        api_base="http://dietpi:9931/v1", api_key="", model_type='chat', cache=False))
 
 class QuerySignature(dspy.Signature):
     query : str = dspy.InputField(desc="User query")
     summaries : List[str] = dspy.InputField(desc="A list of markdowns based generated from websites")
     answer : str = dspy.OutputField(desc="Answer to the user query based on the summaries provided.")
-
-query = input("Query: ")
-search_module = SearxSearchWrapper(searx_host="http://localhost:8888/")
-results = search_module.results(query=query, num_results=number_of_search_results)
 
 answer_query = dspy.ChainOfThought(QuerySignature)
 
