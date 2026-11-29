@@ -22,23 +22,35 @@ results = search_module.results(query=query, num_results=number_of_search_result
 
 answer_query = dspy.ChainOfThought(QuerySignature)
 
-with sync_playwright() as pw:
-    browser = pw.firefox.launch(headless=True)
-    context = browser.new_context()
-    summaries = []
+import os
+import requests
+import asyncio
+from dotenv import load_dotenv
+from crawl4ai import AsyncWebCrawler
 
-    for r in results:
-        link = r['link']
-        answer = input(f"Pull data from [{link}]?")
-        if answer.lower() in ["y","yes"]:
-            page = context.new_page()
-            page.goto(link)
-            soup = BeautifulSoup(page.content(), 'html.parser')
-            summaries.append(html_to_markdown.convert(soup, strip=["svg"]))
+load_dotenv()
+SEARXNG_URL = os.getenv("SEARXNG_URL", "http://localhost:8080")
 
-    results = answer_query(query=query, summaries=summaries)
-    print(f"reasoning={results.answer}")
-    print("answer=")
-    print(results.answer)
-    cost = sum([x['cost'] for x in lm.history if x['cost'] is not None])
-    print(f"\ncost={cost}$")
+def get_urls_from_searxng(query):
+    params = {"q": query, "format": "json"}
+    response = requests.get(f"{SEARXNG_URL}/search", params=params, timeout=10)
+    data = response.json()
+    return [r["url"] for r in data.get("results", [])[:3]]
+
+async def crawl_and_print(urls):
+    async with AsyncWebCrawler() as crawler:
+        for url in urls:
+            result = await crawler.arun(url=url)
+            if result.success:
+                title = result.metadata.get("title", url) if result.metadata else url
+                print(f"Title: {title}")
+                print(f"Content: {result.markdown[:200]}...")
+
+async def main():
+    query = input("検索キーワード: ")
+    urls = get_urls_from_searxng(query)
+    if urls:
+        await crawl_and_print(urls)
+
+if __name__ == "__main__":
+    asyncio.run(main())
