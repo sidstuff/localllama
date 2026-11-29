@@ -3,7 +3,9 @@
 # requires-python = ">=3.10"
 # dependencies = [
 #     "requests>=2",
-#     "crawl4ai"
+#     "crawl4ai",
+#     "markdowncleaner",
+#     "dspy"
 # ]
 # ///
 
@@ -13,6 +15,7 @@ import asyncio
 import io
 from contextlib import redirect_stdout
 from crawl4ai import AsyncWebCrawler
+from markdowncleaner import MarkdownCleaner
 import dspy
 
 def get_urls_from_searxng(query):
@@ -27,8 +30,8 @@ async def crawl_and_print(urls):
             result = await crawler.arun(url=url)
             if result.success:
                 title = result.metadata.get("title", url) if result.metadata else url
-                print(f"Title: {title}")
-                print(f"Content: {result.markdown[:200]}...")
+                print(f"# {title}")
+                print(f"{cleaner.clean_markdown_string(result.markdown[:200])}...")
 
 async def main():
     urls = get_urls_from_searxng(query)
