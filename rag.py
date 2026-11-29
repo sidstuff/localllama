@@ -2,7 +2,8 @@
 # /// script
 # requires-python = ">=3.10"
 # dependencies = [
-#     "requests>=2.31",
+#     "requests>=2",
+#     "crawl4ai"
 # ]
 # ///
 
@@ -11,8 +12,8 @@ import requests
 import asyncio
 import io
 from contextlib import redirect_stdout
-import dspy
 from crawl4ai import AsyncWebCrawler
+import dspy
 
 def get_urls_from_searxng(query):
     params = {"q": query, "format": "json"}
@@ -30,17 +31,19 @@ async def crawl_and_print(urls):
                 print(f"Content: {result.markdown[:200]}...")
 
 async def main():
-    dspy.settings.configure(
-        dspy.LM("openai/inkling-2-mini",
-            api_base="http://dietpi:9931/v1", api_key="", model_type='chat', cache=False))
-    rlm = dspy.RLM("context, query -> answer", max_output_chars=100_000)
     urls = get_urls_from_searxng(query)
     if urls:
         buffer = io.StringIO()
         with redirect_stdout(buffer):
             await crawl_and_print(urls)
-    result = rlm(context=buffer.getvalue(), query=sys.stdin.read())
-    print(result.answer)
+        if buffer:
+            dspy.settings.configure(
+                dspy.LM("openai/inkling-2-mini",
+                    api_base="http://dietpi:9931/v1",
+                    api_key="", model_type='chat', cache=False))
+            rlm = dspy.RLM("context, query -> answer", max_output_chars=100_000)
+            result = rlm(context=buffer.getvalue(), query=sys.stdin.read())
+            print(result.answer)
 
 if __name__ == "__main__":
     asyncio.run(main())
