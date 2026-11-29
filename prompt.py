@@ -1,3 +1,11 @@
+#!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.10"
+# dependencies = [
+#     "requests>=2.31",
+# ]
+# ///
+
 import dspy
 import os
 from typing import List
