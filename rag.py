@@ -6,23 +6,12 @@
 # ]
 # ///
 
-import dspy
-from typing import List
-
-dspy.settings.configure(
-    dspy.LM("openai/inkling-2-mini",
-        api_base="http://dietpi:9931/v1", api_key="", model_type='chat', cache=False))
-
-class QuerySignature(dspy.Signature):
-    query : str = dspy.InputField(desc="User query")
-    summaries : List[str] = dspy.InputField(desc="A list of markdowns based generated from websites")
-    answer : str = dspy.OutputField(desc="Answer to the user query based on the summaries provided.")
-
-answer_query = dspy.ChainOfThought(QuerySignature)
-
 import os
 import requests
 import asyncio
+import io
+from contextlib import redirect_stdout
+import dspy
 from crawl4ai import AsyncWebCrawler
 
 def get_urls_from_searxng(query):
@@ -41,10 +30,17 @@ async def crawl_and_print(urls):
                 print(f"Content: {result.markdown[:200]}...")
 
 async def main():
-    query = input("検索キーワード: ")
+    dspy.settings.configure(
+        dspy.LM("openai/inkling-2-mini",
+            api_base="http://dietpi:9931/v1", api_key="", model_type='chat', cache=False))
+    rlm = dspy.RLM("context, query -> answer", max_output_chars=100_000)
     urls = get_urls_from_searxng(query)
     if urls:
-        await crawl_and_print(urls)
+        buffer = io.StringIO()
+        with redirect_stdout(buffer):
+            await crawl_and_print(urls)
+    result = rlm(contquerbuffer.getvalue(), query=sys.stdin.read())
+    print(result.answer)
 
 if __name__ == "__main__":
     asyncio.run(main())
