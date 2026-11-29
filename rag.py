@@ -17,11 +17,11 @@ import dspy
 async def searx_and_crawl(query):
     cleaner = MarkdownCleaner()
     async with AsyncWebCrawler() as crawler:
-        for url in [ r["url"] for r in requests
+        for r in requests
             .get("http://localhost:8888/search",
                  params = {"q": query, "format": "json"})
-            .json().get("results", [])[:10] ]:
-            result = await crawler.arun(url = url)
+            .json().get("results", [])[:10]:
+            result = await crawler.arun(url = r["url"])
             if result.success:
                 print(cleaner.clean_markdown_string(result.markdown[:32_000]))
 
