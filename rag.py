@@ -7,22 +7,14 @@
 # ///
 
 import dspy
-import os
 from typing import List
-from playwright.sync_api import sync_playwright
-from bs4 import BeautifulSoup
-from langchain_community.utilities import SearxSearchWrapper
 
-lm=dspy.LM("openai/inkling-2-mini", api_base="http://dietpi:9931/v1", api_key="", model_type='chat', cache=False)
-dspy.settings.configure(lm=lm, track_usage=True)
-
-number_of_search_results = 1
+dspy.settings.configure(dspy.LM("openai/inkling-2-mini", api_base="http://dietpi:9931/v1", api_key="", model_type='chat', cache=False))
 
 class QuerySignature(dspy.Signature):
     query : str = dspy.InputField(desc="User query")
     summaries : List[str] = dspy.InputField(desc="A list of markdowns based generated from websites")
     answer : str = dspy.OutputField(desc="Answer to the user query based on the summaries provided.")
-
 
 query = input("Query: ")
 search_module = SearxSearchWrapper(searx_host="http://localhost:8888/")
@@ -33,15 +25,11 @@ answer_query = dspy.ChainOfThought(QuerySignature)
 import os
 import requests
 import asyncio
-from dotenv import load_dotenv
 from crawl4ai import AsyncWebCrawler
-
-load_dotenv()
-SEARXNG_URL = os.getenv("SEARXNG_URL", "http://localhost:8080")
 
 def get_urls_from_searxng(query):
     params = {"q": query, "format": "json"}
-    response = requests.get(f"{SEARXNG_URL}/search", params=params, timeout=10)
+    response = requests.get(f"http://localhost:8888/search", params=params, timeout=10)
     data = response.json()
     return [r["url"] for r in data.get("results", [])[:3]]
 
