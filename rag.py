@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # /// script
 # requires-python = ">=3.10"
-# dependencies = [ "dotenv", "requests", "crawl4ai", "markdowncleaner", "dspy" ]
+# dependencies = [ "dotenv", "requests", "crawl4ai", "markdowncleaner", "dspy[deno]" ]
 # ///
 
 import sys
@@ -13,7 +13,7 @@ from dotenv import load_dotenv
 from contextlib import redirect_stdout
 from crawl4ai import AsyncWebCrawler
 from markdowncleaner import MarkdownCleaner
-import dspy 
+import dspy
 
 async def searx_and_crawl(query):
     cleaner = MarkdownCleaner()
