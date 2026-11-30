@@ -40,7 +40,7 @@ async def main():
             dspy.settings.configure(
                 dspy.LM("openai/inkling-2-mini",
                     api_base = f"{API_URL}/v1", api_key = API_KEY,
-                    max_tokens = 64_000, model_type = 'chat', cache = False))
+                    max_tokens = 64_000, model_type = 'chat'))
             rlm = dspy.RLM("context, query -> answer", max_output_chars=320_000)
             result = rlm(context=buffer.getvalue(), query=sys.stdin.read())
             print(result.answer)
