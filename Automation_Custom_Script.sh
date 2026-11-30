@@ -26,7 +26,7 @@ models:
   inkling:
     cmd: >
       docker run --rm -v /mnt/gguf:/gguf:ro -p ${PORT}:9931 ghcr.io/ggml-org/beellama.cpp:server
-      --lora /gguf/Inkling-2-Mini-Unbound-v2.1-LoRA-r16.gguf -Cr 4-7 --cpu-strict 1
+      --lora /gguf/Inkling-2-Mini-Unbound-v2.1-LoRA-r16.gguf --cpu-range 4-7 --cpu-strict 1
     env:
       - LLAMA_ARG_MODEL=/gguf/Inkling-2-Mini-UD-IQ4_XS.gguf
       - LLAMA_ARG_SPEC_DRAFT_MODEL=/gguf/dspark-Inkling-2-Mini-Q8_0.gguf
@@ -36,7 +36,6 @@ models:
       - LLAMA_ARG_UBATCH=128
       - LLAMA_ARG_CACHE_TYPE_K=q8_0
       - LLAMA_ARG_CACHE_TYPE_V=q8_0
-      - LLAMA_ARG_SWA_FULL=true
       - LLAMA_ARG_LOAD_MODE=mlock
       - LLAMA_ARG_TEMPERATURE=1.0
       - LLAMA_ARG_TOP_K=0
@@ -45,9 +44,6 @@ models:
       - LLAMA_ARG_SPEC_TYPE=draft-dspark,ngram-map-k4v
       - LLAMA_ARG_SPEC_DRAFT_CACHE_TYPE_K=q8_0
       - LLAMA_ARG_SPEC_DRAFT_CACHE_TYPE_V=q8_0
-      - LLAMA_ARG_KV_UNIFIED=true
       - LLAMA_ARG_CACHE_RAM=0
-      - LLAMA_ARG_CACHE_IDLE_SLOTS=0
-      - LLAMA_ARG_N_PARALLEL=1
       - LLAMA_ARG_UI=0
 EOF
