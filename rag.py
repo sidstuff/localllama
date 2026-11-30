@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
 # /// script
 # requires-python = ">=3.10"
-# dependencies = [ "dotenv", "requests", "crawl4ai", "markdowncleaner", "dspy[deno]" ]
+# dependencies = [
+#     "requests",
+#     "dotenv",
+#     "crawl4ai",
+#     "markdowncleaner",
+#     "dspy[deno]"
+# ]
 # ///
 
 import sys
