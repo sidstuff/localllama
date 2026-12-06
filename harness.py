@@ -1,13 +1,7 @@
 #!/usr/bin/env python3
 # /// script
 # requires-python = ">=3.10"
-# dependencies = [
-#     "requests",
-#     "dotenv",
-#     "crawl4ai",
-#     "markdowncleaner",
-#     "dspy[deno]"
-# ]
+# dependencies = [ "requests", "crawl4ai", "markdowncleaner", "dspy[deno]" ]
 # ///
 
 import os
@@ -27,6 +21,7 @@ async def searx_and_crawl(query) -> io.StringIO()
             result = await crawler.arun(url = r["url"])
             if result.success:
                 print(cleaner.clean_markdown_string(result.markdown[:32_000]), file = buffer)
+
 import dspy
 def rlm(knowledge, prompt):
     API_LLM = os.getenv("API_LLM", "qwen4-35b-a3b")
