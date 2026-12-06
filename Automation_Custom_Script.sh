@@ -17,13 +17,29 @@ brew tap mostlygeek/llama-swap
 brew install llama-swap
 cd ~/.local/bin
 ln -s regctl-linux-arm64 regctl
+cat > ~/llama.env << 'EOF'
+LLAMA_ARG_THREADS=4
+LLAMA_ARG_BATCH=512
+LLAMA_ARG_UBATCH=128
+LLAMA_ARG_CACHE_TYPE_K=q8_0
+LLAMA_ARG_CACHE_TYPE_V=q8_0
+LLAMA_ARG_LOAD_MODE=mlock
+LLAMA_ARG_TEMPERATURE=1.0
+LLAMA_ARG_TOP_K=0
+LLAMA_ARG_TOP_P=1.0
+LLAMA_ARG_MIN_P=0.0
+LLAMA_ARG_SPEC_DRAFT_CACHE_TYPE_K=q8_0
+LLAMA_ARG_SPEC_DRAFT_CACHE_TYPE_V=q8_0
+LLAMA_ARG_CACHE_RAM=0
+LLAMA_ARG_UI=0
+EOF
 cat > ~/.config/llama-swap.yaml << 'EOF'
 healthCheckTimeout: 600
 sendLoadingState: true
 models:
   update:
     cmd: sh /var/lib/dietpi/dietpi-autostart/custom.sh
-  inkling:
+  inkling-2-mini:
     cmd: >
       docker run --rm -v /mnt/gguf:/gguf:ro -p ${PORT}:9931 ghcr.io/ggml-org/beellama.cpp:server
       --lora /gguf/Inkling-2-Mini-Unbound-v3-LoRA-r16.gguf --cpu-range 4-7 --cpu-strict 1
@@ -31,19 +47,5 @@ models:
       - LLAMA_ARG_MODEL=/gguf/Inkling-2-Mini-UD-IQ4_XS.gguf
       - LLAMA_ARG_SPEC_DRAFT_MODEL=/gguf/dspark-Inkling-2-Mini-Q8_0.gguf
       - LLAMA_ARG_MMPROJ=/gguf/mmproj-Inkling-2-Mini-Q8_0.gguf
-      - LLAMA_ARG_THREADS=4
-      - LLAMA_ARG_BATCH=512
-      - LLAMA_ARG_UBATCH=128
-      - LLAMA_ARG_CACHE_TYPE_K=q8_0
-      - LLAMA_ARG_CACHE_TYPE_V=q8_0
-      - LLAMA_ARG_LOAD_MODE=mlock
-      - LLAMA_ARG_TEMPERATURE=1.0
-      - LLAMA_ARG_TOP_K=0
-      - LLAMA_ARG_TOP_P=1.0
-      - LLAMA_ARG_MIN_P=0.0
       - LLAMA_ARG_SPEC_TYPE=draft-dspark,ngram-map-k4v
-      - LLAMA_ARG_SPEC_DRAFT_CACHE_TYPE_K=q8_0
-      - LLAMA_ARG_SPEC_DRAFT_CACHE_TYPE_V=q8_0
-      - LLAMA_ARG_CACHE_RAM=0
-      - LLAMA_ARG_UI=0
 EOF
