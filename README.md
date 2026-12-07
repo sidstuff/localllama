@@ -15,6 +15,7 @@ umount /dev/sda2
 echo "start=64G" | sfdisk --append /dev/sda
 mkfs.f2fs -s 2 -i -O extra_attr,inode_checksum,sb_checksum /dev/sda3
 mount --mkdir /dev/sda3 /mnt/gguf
+# download model weights and checksum list
 cp SHA256SUM.txt *.gguf /mnt/gguf # (cd /mnt/gguf && sha256sum -c SHA256SUM.txt)
 umount /dev/sda3
 ```
