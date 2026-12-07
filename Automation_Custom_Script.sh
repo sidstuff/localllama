@@ -18,15 +18,14 @@ brew install llama-swap
 cd ~/.local/bin
 ln -s regctl-linux-arm64 regctl
 cat > ~/llama.env << 'EOF'
-LLAMA_ARG_THREADS=4
+LLAMA_ARG_CTX_SIZE=524288
 LLAMA_ARG_BATCH=512
 LLAMA_ARG_UBATCH=128
-LLAMA_ARG_LOAD_MODE=mlock
+LLAMA_ARG_THREADS=4
 LLAMA_ARG_TEMPERATURE=1.0
 LLAMA_ARG_TOP_K=0
 LLAMA_ARG_TOP_P=1.0
 LLAMA_ARG_MIN_P=0.0
-LLAMA_ARG_CTX_SIZE=524288
 LLAMA_ARG_CACHE_RAM=0
 LLAMA_ARG_CACHE_TYPE_K=q8_0
 LLAMA_ARG_CACHE_TYPE_V=q8_0
@@ -37,7 +36,7 @@ LLAMA_ARG_UI=0
 EOF
 cat > ~/.config/llama-swap.yaml << 'EOF'
 globalTTL: 0
-healthCheckTimeout: 600
+healthCheckTimeout: 1000
 sendLoadingState: true
 macros:
   llama: >
