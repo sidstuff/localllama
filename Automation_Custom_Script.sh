@@ -49,7 +49,7 @@ models:
   qwen4-35b-a3b:
     cmd: >
       ${llama} --spec-type draft-mtp,ngram-mod
-      --model /gguf/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf /gguf/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf
+      --model /gguf/Qwen4-35B-A3B-UD-IQ4_XS-00001-of-00002.gguf
       --mmproj /gguf/mmproj-Qwen4-35B-A3B-Q8_0.gguf
       --lora /gguf/Qwen4-35B-A3B-Heretic-LoRA.gguf
     cmdStop: ${stop}
