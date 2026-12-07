@@ -1,6 +1,10 @@
 # My LocalLLaMa Setup
 
-… so i can ssh into my rpi 4b to a nix shell containing python3 and searxng then run dspy.rlm on the crawled results, with an api served from my nanopi m6 running llama-swap managed llama.cpp containers and dockcheck on dietpi
+* so i can ssh into my rpi 4b
+  * to a nix shell containing python3 and searxng
+  * then run dspy.rlm on crawled search results
+* with an api served from my nanopi m6
+  * running llama-swap containers, and dockcheck, on dietpi
 
 ## NanoPi M6
 
