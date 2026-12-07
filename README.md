@@ -1,6 +1,6 @@
 # My LocalLLaMa Setup
 
-… so i can ssh into my rpi 4b to a nix shell containing python3 and searxng then run dspy.rlm, with an api served from my nanopi m6 running llama-swap managed llama.cpp containers and dockcheck on dietpi
+… so i can ssh into my rpi 4b to a nix shell containing python3 and searxng then run dspy.rlm on the crawled results, with an api served from my nanopi m6 running llama-swap managed llama.cpp containers and dockcheck on dietpi
 
 ## NanoPi M6
 
@@ -15,7 +15,7 @@ umount /dev/sda2
 echo "start=64G" | sfdisk --append /dev/sda
 mkfs.f2fs -s 2 -i -O extra_attr,inode_checksum,sb_checksum /dev/sda3
 mount --mkdir /dev/sda3 /mnt/gguf
-cp *.gguf /mnt/gguf
+cp SHA256SUM.txt *.gguf /mnt/gguf # (cd /mnt/gguf && sha256sum -c SHA256SUM.txt)
 umount /dev/sda3
 ```
 
