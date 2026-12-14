@@ -20,8 +20,8 @@ echo "start=64G" | sfdisk --append /dev/sda
 mkfs.f2fs -s 2 -i -O extra_attr,inode_checksum,sb_checksum /dev/sda3
 mount --mkdir /dev/sda3 /mnt/gguf
 wget -P /mnt/gguf https://raw.githubusercontent.com/sidstuff/localllama/HEAD/SHA256SUMS
-while IFS= read -r line; do url=$(sed -n 's/^[[:space:]]*#[[:space:]]*//p' <<< "$line"); if [ "$url" ]; then hf=${url:-hf}
-else line=${line##* }; wget $hf/resolve/main/$line && install ${line##*/}" /mnt/gguf/${line%/*}; fi; done < /mnt/gguf/SHA256SUMS
+while IFS= read -r line; do repo=$(sed -n 's/^[[:space:]]*#[[:space:]]*//p' <<< "$line"); if [ "$repo" ]; then path=$repo
+else line=${line##* }; wget hf.co/$path/resolve/main/$line && install ${line##*/}" /mnt/gguf/$path/${line%/*}; fi; done < /mnt/gguf/SHA256SUMS
 (cd /mnt/gguf && sha256sum -c SHA256SUMS)
 umount /dev/sda3
 ```
