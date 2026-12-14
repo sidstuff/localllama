@@ -49,14 +49,14 @@ models:
   qwen4-35b-a3b:
     cmd: >
       ${llama} --spec-type draft-mtp,ngram-mod
-      --model /gguf/IQ4_XS/Qwen4-35B-A3B-Unbound-IQ4_XS-00001-of-00002.gguf
-      --mmproj /gguf/mmproj-Q8_0.gguf
+      --model /gguf/nokeepai/Qwen4-35B-A3B-Unbound-GGUF/IQ4_XS/Qwen4-35B-A3B-Unbound-IQ4_XS-00001-of-00002.gguf
+      --mmproj /gguf/nokeepai/Qwen4-35B-A3B-Unbound-GGUF/mmproj-Q8_0.gguf
     cmdStop: ${stop}
   inkling-2-mini:
     cmd: >
       ${llama} --spec-type draft-dspark,ngram-mod
-      --model /gguf/Inkling-2-Mini-Unbound-v3.1-IQ4_XS.gguf
-      --mmproj /gguf/mmproj-Inkling-2-Mini-Q8_0.gguf
-      --model-draft /gguf/dspark-Inkling-2-Mini-Q8_0.gguf
+      --model /gguf/QuaintDrawer/Inkling-2-Mini-Unbound-v3.1-IQ4_XS-GGUF/Inkling-2-Mini-Unbound-v3.1-IQ4_XS.gguf
+      --mmproj /gguf/nokeepai/Inkling-2-Mini-Unbound-GGUF/mmproj-Inkling-2-Mini-Q8_0.gguf
+      --model-draft /gguf/unsloth/Inkling-2-Mini-GGUF/dspark-Inkling-2-Mini-Q8_0.gguf
     cmdStop: ${stop}
 EOF
