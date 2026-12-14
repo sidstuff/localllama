@@ -22,7 +22,7 @@ mount --mkdir /dev/sda3 /mnt/gguf
 wget -P /mnt/gguf https://raw.githubusercontent.com/sidstuff/localllama/HEAD/SHA256SUMS
 while IFS= read -r line; do url=$(sed -n 's/^[[:space:]]*#[[:space:]]*//p' <<< "$line"); if [ "$url" ]; then hf=${url:-hf}
 else line=${line##* }; wget $hf/resolve/main/$line && install ${line##*/}" /mnt/gguf/${line%/*}; fi; done < /mnt/gguf/SHA256SUMS
-(cd /mnt/gguf && sha256sum -c SHA256SUM.txt)
+(cd /mnt/gguf && sha256sum -c SHA256SUMS)
 umount /dev/sda3
 ```
 
