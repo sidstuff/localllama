@@ -19,8 +19,10 @@ umount /dev/sda2
 echo "start=64G" | sfdisk --append /dev/sda
 mkfs.f2fs -s 2 -i -O extra_attr,inode_checksum,sb_checksum /dev/sda3
 mount --mkdir /dev/sda3 /mnt/gguf
-# download model weights and checksum list
-cp SHA256SUM.txt *.gguf /mnt/gguf # (cd /mnt/gguf && sha256sum -c SHA256SUM.txt)
+wget -P /mnt/gguf https://raw.githubusercontent.com/sidstuff/localllama/HEAD/SHA256SUMS
+while IFS= read -r line; do url=$(sed -n 's/^[[:space:]]*#[[:space:]]*//p' <<< "$line"); hf=${url:-hf}
+wget $hf/resolve/main/$line && install ${line##*/}" /mnt/gguf/${line%/*}; done < /mnt/gguf/SHA256SUMS
+cd /mnt/gguf && sha256sum -c SHA256SUM.txt
 umount /dev/sda3
 ```
 
