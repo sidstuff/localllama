@@ -18,12 +18,12 @@ do sed -i "s|^#\\?${line%%=*}=.*|$line|" /mnt/dietpisetup/dietpi.txt; done
 umount /dev/sda2
 echo "start=64G" | sfdisk --append /dev/sda
 mkfs.f2fs -s 2 -i -O extra_attr,inode_checksum,sb_checksum /dev/sda3
-mount --mkdir /dev/sda3 /mnt/gguf
-wget -P /mnt/gguf https://raw.githubusercontent.com/sidstuff/localllama/HEAD/SHA256SUMS
-cat /mnt/gguf/SHA256SUMS | while read sha path; do case sha in \#*) continue ;; esac; loc=${path#*/*/}; repo=${path%/$loc}
-[ "$loc" ] && [ "$repo" ] && wget hf.co/$repo/resolve/main/$loc && install ${path##*/} /mnt/gguf/$path; done
-(cd /mnt/gguf && sha256sum -c SHA256SUMS)
-umount /dev/sda3
+mount --mkdir /dev/sda3 /mnt/gguf && cd /mnt/gguf
+wget https://raw.githubusercontent.com/sidstuff/localllama/HEAD/SHA256SUMS
+cat SHA256SUMS | while read sha path; do case sha in \#*) continue ;; esac; loc=${path#*/*/}; repo=${path%/$loc}
+[ "$loc" ] && [ "$repo" ] && mkdir -p ${path##*/} && wget -P ${path##*/} hf.co/$repo/resolve/main/$loc; done
+sha256sum -c SHA256SUMS
+cd ~ && umount /dev/sda3
 ```
 
 ## RPi 4B
