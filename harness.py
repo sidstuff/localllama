@@ -35,7 +35,8 @@ async def main():
       dspy.settings.configure(
          dspy.LM(f"openai/{API_LLM}", api_base = f"{API_URL}/v1", api_key = API_KEY,
             max_tokens = 64_000, model_type = 'chat'))
-      harness = dspy.RLM("question -> answer", tools = [search_and_crawl], max_output_chars = 320_000)
+      harness = dspy.RLM("question -> answer", tools = [search_and_crawl],
+            max_output_chars = 320_000)
       result = await harness.acall(question = prompt)
       print(result.answer)
 
