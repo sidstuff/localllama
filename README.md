@@ -35,6 +35,6 @@ nix --accept-flake-config build .#installerImages.rpi4
 ```
 
 ```sh
-wget https://raw.githubusercontent.com/sidstuff/localllama/HEAD/settings.yaml
+for fname in settings.yml harness.py; do wget https://raw.githubusercontent.com/sidstuff/localllama/HEAD/$fname; done
 nix-shell -p python3 searxng --run "SEARXNG_SETTINGS_PATH=$(pwd)/settings.yml searxng-run"
 ```
