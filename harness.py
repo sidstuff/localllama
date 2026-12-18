@@ -22,7 +22,7 @@ async def searx_and_crawl(query: str) -> list[str]
         for r in response.json().get("results", [])[:10]:
             result = await crawler.arun(url = r["url"])
             if result.success:
-                results.append(cleaner.clean_markdown_string(result.markdown)
+                results.append(cleaner.clean_markdown_string(result.markdown))
         return results
 
 import dspy
