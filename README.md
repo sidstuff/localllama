@@ -33,3 +33,8 @@ git clone https://github.com/nvmd/nixos-raspberrypi
 cd nixos-raspberrypi
 nix --accept-flake-config build .#installerImages.rpi4
 ```
+
+```sh
+wget https://raw.githubusercontent.com/sidstuff/localllama/HEAD/settings.yaml
+nix-shell -p python3 searxng --run "SEARXNG_SETTINGS_PATH=$(pwd)/settings.yml searxng-run"
+```
