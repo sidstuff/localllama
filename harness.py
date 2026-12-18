@@ -12,7 +12,7 @@ from crawl4ai import AsyncWebCrawler
 from markdowncleaner import MarkdownCleaner
 async def searx_and_crawl(query: str) -> list[str]
     """Search the web with a given string and crawl the top results,
-    to return their contents as a list of markdown-formatted strings."""
+    returning their markdown-formatted contents as a list of strings."""
     SEARXNG_URL = os.getenv("SEARXNG_URL", "http://localhost:8888")
     response = requests.get(f"{SEARXNG_URL}/search", params = {"q": query, "format": "json"})
     response.raise_for_status()
