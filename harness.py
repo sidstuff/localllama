@@ -11,17 +11,19 @@ import io
 from crawl4ai import AsyncWebCrawler
 from markdowncleaner import MarkdownCleaner
 async def searx_and_crawl(query: str) -> list[str]
-    """Search the web and return the contents of the crawled results as a list of markdown-formatted strings."""
+    """Search the web with a given string and crawl the top results,
+    to return their contents as a list of markdown-formatted strings."""
     SEARXNG_URL = os.getenv("SEARXNG_URL", "http://localhost:8888")
     response = requests.get(f"{SEARXNG_URL}/search", params = {"q": query, "format": "json"})
     response.raise_for_status()
     cleaner = MarkdownCleaner()
-    buffer = io.StringIO()
+    results = []
     async with AsyncWebCrawler() as crawler:
         for r in response.json().get("results", [])[:10]:
             result = await crawler.arun(url = r["url"])
             if result.success:
-                print(cleaner.clean_markdown_string(result.markdown[:32_000]), file = buffer)
+                results.append(cleaner.clean_markdown_string(result.markdown[:32_000])
+        return results
 
 import dspy
 def rlm(knowledge, prompt):
