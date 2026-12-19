@@ -35,9 +35,11 @@ async def main():
       dspy.settings.configure(
          dspy.LM(f"openai/{API_LLM}", api_base = f"{API_URL}/v1", api_key = API_KEY,
             max_tokens = 64_000, model_type = 'chat'))
-      harness = dspy.RLM("question -> answer", tools = [search_and_crawl],
-            max_output_chars = 320_000)
-      result = await harness.acall(question = prompt)
+      cwd = os.getcwd()
+      interpreter_factory = partial(dspy.PythonInterpreter, enable_read_paths = [cwd])
+      harness = dspy.RLM("workdir, question -> answer", max_output_chars = 320_000,
+         interpreter_factory = interpreter_factory, tools = [search_and_crawl])
+      result = await harness.acall(workdir = cwd, question = prompt)
       print(result.answer)
 
 if __name__ == "__main__":
