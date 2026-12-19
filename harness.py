@@ -29,10 +29,10 @@ async def search_and_crawl(query: str) -> list[str]
 import dspy
 async def main():
    workdir = sys.argv[1]
-   if not dir_path.exists():
-      raise FileNotFoundError(f"Path not found: {dir_path}")
-   if not dir_path.is_dir():
-      raise NotADirectoryError(f"Path is a file, not a directory: {dir_path}")
+   if not os.path.exists(workdir):
+      raise FileNotFoundError(f"Path not found: {workdir}")
+   if not os.path.isdir(workdir):
+      raise NotADirectoryError(f"Path is a file, not a directory: {workdir}")
    query = sys.argv[2][:128_000]
    if not query:
       raise ValueError("Prompt cannot be empty")
