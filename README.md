@@ -37,4 +37,5 @@ nix --accept-flake-config build .#installerImages.rpi4
 ```sh
 for fname in settings.yml harness.py; do wget https://raw.githubusercontent.com/sidstuff/localllama/HEAD/$fname; done
 nix-shell -p python3 searxng --run "SEARXNG_SETTINGS_PATH=$(pwd)/settings.yml searxng-run"
+mkdir workdir && python3 harness.py $(pwd)/workdir "Look up today's breaking news and summarize them to a file named NEWS.md in your working directory."
 ```
