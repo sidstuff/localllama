@@ -21,8 +21,7 @@ mount --mkdir /dev/sda3 /mnt/gguf && cd /mnt/gguf
 wget https://raw.githubusercontent.com/sidstuff/localllama/HEAD/SHA256SUMS
 cat SHA256SUMS | while read sha path; do case sha in \#*) continue ;; esac; loc=${path#*/*/}; repo=${path%/$loc}
 [ "$loc" ] && [ "$repo" ] && mkdir -p ${path##*/} && wget -P ${path##*/} hf.co/$repo/resolve/main/$loc; done
-sha256sum -c SHA256SUMS
-cd ~ && umount /dev/sda3
+sha256sum -c SHA256SUMS && cd ~ && umount /dev/sda3
 ```
 
 ## RPi 4B
