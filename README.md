@@ -14,8 +14,7 @@ xz -d DietPi_NanoPiM6-ARMv8-Trixie.img.xz
 dd bs=4M if=DietPi_NanoPiM6-ARMv8-Trixie.img of=/dev/sda conv=fsync oflag=direct status=progress
 mount --mkdir /dev/sda2 /mnt/dietpisetup
 wget -qO- https://raw.githubusercontent.com/sidstuff/localllama/HEAD/dietpi.override | while IFS= read -r line
-do sed -i "s|^#\\?${line%%=*}=.*|$line|" /mnt/dietpisetup/dietpi.txt; done
-umount /dev/sda2
+do sed -i "s|^#\\?${line%%=*}=.*|$line|" /mnt/dietpisetup/dietpi.txt; done && umount /dev/sda2
 echo "start=64G" | sfdisk --append /dev/sda
 mkfs.f2fs -s 2 -i -O extra_attr,inode_checksum,sb_checksum /dev/sda3
 mount --mkdir /dev/sda3 /mnt/gguf && cd /mnt/gguf
