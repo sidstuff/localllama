@@ -18,8 +18,8 @@ brew install llama-swap
 cd ~/.local/bin
 ln -s regctl-linux-arm64 regctl
 cat > ~/llama.env << 'EOF'
-LLAMA_ARG_CTX_CHECKPOINTS=0
 LLAMA_ARG_UI=0
+LLAMA_ARG_CTX_CHECKPOINTS=0
 LLAMA_ARG_CTX_SIZE=524288
 LLAMA_ARG_BATCH=512
 LLAMA_ARG_UBATCH=128
