@@ -16,7 +16,7 @@ mount --mkdir /dev/mmcblk0p2 /mnt/dietpisetup
 wget -qO- https://raw.githubusercontent.com/sidstuff/localllama/HEAD/dietpi.override | while IFS= read -r line
 do sed -i "s|^#\\?${line%%=*}=.*|$line|" /mnt/dietpisetup/dietpi.txt; done && umount /dev/mmcblk0p2
 echo "start=64G" | sfdisk --append /dev/mmcblk0
-mkfs.f2fs -s 2 -i -O extra_attr,inode_checksum,sb_checksum /dev/sda3
+mkfs.f2fs -s 2 -i -O extra_attr,inode_checksum,sb_checksum /dev/mmcblk0p3
 mount --mkdir /dev/mmcblk0p3 /mnt/gguf && cd /mnt/gguf
 wget https://raw.githubusercontent.com/sidstuff/localllama/HEAD/SHA256SUMS
 cat SHA256SUMS | while read sha path; do case sha in \#*) continue ;; esac; loc=${path#*/*/}; repo=${path%/$loc}
