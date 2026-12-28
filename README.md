@@ -11,17 +11,17 @@
 ```sh
 wget https://dietpi.com/downloads/images/DietPi_NanoPiM6-ARMv8-Trixie.img.xz
 xz -d DietPi_NanoPiM6-ARMv8-Trixie.img.xz
-dd bs=4M if=DietPi_NanoPiM6-ARMv8-Trixie.img of=/dev/sda conv=fsync oflag=direct status=progress
-mount --mkdir /dev/sda2 /mnt/dietpisetup
+dd bs=4M if=DietPi_NanoPiM6-ARMv8-Trixie.img of=/dev/mmcblk0 conv=fsync oflag=direct status=progress
+mount --mkdir /dev/mmcblk0p2 /mnt/dietpisetup
 wget -qO- https://raw.githubusercontent.com/sidstuff/localllama/HEAD/dietpi.override | while IFS= read -r line
-do sed -i "s|^#\\?${line%%=*}=.*|$line|" /mnt/dietpisetup/dietpi.txt; done && umount /dev/sda2
-echo "start=64G" | sfdisk --append /dev/sda
+do sed -i "s|^#\\?${line%%=*}=.*|$line|" /mnt/dietpisetup/dietpi.txt; done && umount /dev/mmcblk0p2
+echo "start=64G" | sfdisk --append /dev/mmcblk0
 mkfs.f2fs -s 2 -i -O extra_attr,inode_checksum,sb_checksum /dev/sda3
-mount --mkdir /dev/sda3 /mnt/gguf && cd /mnt/gguf
+mount --mkdir /dev/mmcblk0p3 /mnt/gguf && cd /mnt/gguf
 wget https://raw.githubusercontent.com/sidstuff/localllama/HEAD/SHA256SUMS
 cat SHA256SUMS | while read sha path; do case sha in \#*) continue ;; esac; loc=${path#*/*/}; repo=${path%/$loc}
 [ "$loc" ] && [ "$repo" ] && mkdir -p ${path##*/} && wget -P ${path##*/} hf.co/$repo/resolve/main/$loc; done
-sha256sum -c SHA256SUMS && cd ~ && umount /dev/sda3
+sha256sum -c SHA256SUMS && cd ~ && umount /dev/mmcblk0p3
 ```
 
 ## RPi 4B
