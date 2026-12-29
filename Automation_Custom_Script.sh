@@ -1,4 +1,5 @@
 set -e
+mkdir /var/lib/dietpi/dietpi-autostart
 cat > /var/lib/dietpi/dietpi-autostart/custom.sh << 'EOF'
 sudo mount --mkdir -o ro /dev/mmcblk0p2 /mnt/gguf
 if pgrep llama-swap && brew update && brew outdated && brew upgrade && pkill llama-swap || ! pgrep llama-swap
