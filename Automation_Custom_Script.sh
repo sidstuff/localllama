@@ -1,6 +1,8 @@
 set -e
 mkdir /var/lib/dietpi/dietpi-autostart
-cat > /var/lib/dietpi/dietpi-autostart/custom.sh << 'EOF'
+install -m 755 /dev/stdin /var/lib/dietpi/dietpi-autostart/custom.sh << 'EOF'
+#!/bin/bash
+export PATH="$PATH:~/.local/bin"
 sudo mount --mkdir -o ro /dev/mmcblk0p2 /mnt/gguf
 if pgrep llama-swap && brew update && brew outdated && brew upgrade && pkill llama-swap || ! pgrep llama-swap
 then docker stop $(docker ps -q); llama-swap --config ~/.config/llama-swap.yaml & brew cleanup -s --prune=all; fi
@@ -9,11 +11,11 @@ https://raw.githubusercontent.com/mag37/dockcheck/HEAD/dockcheck.sh
 do wget -N --no-if-modified-since -P ~/.local/bin $url; done
 dockcheck.sh -aFp
 EOF
-chmod 755 /var/lib/dietpi/dietpi-autostart/custom.sh
 su - dietpi
 NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 brew tap mostlygeek/llama-swap
 brew install llama-swap
+mkdir -p ~/.local/bin
 cd ~/.local/bin
 ln -s regctl-linux-arm64 regctl
 cat > ~/llama.env << 'EOF'
