@@ -10,8 +10,6 @@ do wget -N --no-if-modified-since -P ~/.local/bin $url; done
 dockcheck.sh -aFp
 EOF
 chmod 755 /var/lib/dietpi/dietpi-autostart/custom.sh
-usermod -aG sudo dietpi
-echo "%sudo ALL=(ALL) NOPASSWD: ALL" > /etc/sudoers.d/nopasswd
 su - dietpi
 NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 brew tap mostlygeek/llama-swap
