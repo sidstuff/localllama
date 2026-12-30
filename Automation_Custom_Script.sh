@@ -16,7 +16,7 @@ su - dietpi
 NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 brew tap mostlygeek/llama-swap
 brew install llama-swap
-mkdir -p ~/.local/bin
+mkdir -p ~/.local/bin ~/.config
 cd ~/.local/bin
 ln -s regctl-linux-arm64 regctl
 cat > ~/llama.env << 'EOF'
