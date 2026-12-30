@@ -2,6 +2,7 @@ set -e
 mkdir /var/lib/dietpi/dietpi-autostart
 install -m 755 /dev/stdin /var/lib/dietpi/dietpi-autostart/custom.sh << 'EOF'
 #!/bin/bash
+set -e
 export PATH="$PATH:~/.local/bin"
 sudo mount --mkdir -o remount,ro /dev/mmcblk0p2 /mnt/gguf
 if pgrep llama-swap && brew update && brew outdated && brew upgrade && pkill llama-swap || ! pgrep llama-swap
