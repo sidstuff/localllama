@@ -3,7 +3,7 @@ mkdir /var/lib/dietpi/dietpi-autostart
 install -m 755 /dev/stdin /var/lib/dietpi/dietpi-autostart/custom.sh << 'EOF'
 #!/bin/bash
 export PATH="$PATH:~/.local/bin"
-sudo mount --mkdir -o ro /dev/mmcblk0p2 /mnt/gguf
+sudo mount --mkdir -o remount,ro /dev/mmcblk0p2 /mnt/gguf
 if pgrep llama-swap && brew update && brew outdated && brew upgrade && pkill llama-swap || ! pgrep llama-swap
 then docker stop $(docker ps -q); llama-swap --config ~/.config/llama-swap.yaml & brew cleanup -s --prune=all; fi
 for url in https://github.com/regclient/regclient/releases/latest/download/regctl-linux-arm64 \
