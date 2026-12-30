@@ -13,15 +13,16 @@ https://raw.githubusercontent.com/mag37/dockcheck/HEAD/dockcheck.sh
 do wget -N --no-if-modified-since -P /home/dietpi/.local/bin $url; done
 dockcheck.sh -aFp
 EOF
-sudo -i -u dietpi
-NONINTERACTIVEVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+sudo -i -u dietpi sh << 'EOF'
+NONINTERACTIVE=1 bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 brew tap mostlygeek/llama-swap
 brew install llama-swap
 mkdir -p ~/.local/bin ~/.config
 cd ~/.local/bin
 ln -s regctl-linux-arm64 regctl
-cat > ~/llama.env << 'EOF'
+EOF
+su - dietpi -c "cat > ~/llama.env" << 'EOF'
 LLAMA_ARG_UI=0
 LLAMA_ARG_CTX_CHECKPOINTS=0
 LLAMA_ARG_CTX_SIZE=524288
@@ -39,7 +40,7 @@ LLAMA_ARG_SPEC_DRAFT_CACHE_TYPE_K=q8_0
 LLAMA_ARG_SPEC_DRAFT_CACHE_TYPE_V=q4_0
 LLAMA_ARG_SPEC_DRAFT_N_MAX=2
 EOF
-cat > ~/.config/llama-swap.yaml << 'EOF'
+su - dietpi -c "cat > ~/.config/llama-swap.yaml" << 'EOF'
 globalTTL: 0
 healthCheckTimeout: 1000
 sendLoadingState: true
