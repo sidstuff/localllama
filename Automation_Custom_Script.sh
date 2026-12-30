@@ -3,6 +3,7 @@ mkdir /var/lib/dietpi/dietpi-autostart
 install -m 755 /dev/stdin /var/lib/dietpi/dietpi-autostart/custom.sh << 'EOF'
 #!/bin/bash
 set -e
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 export PATH="$PATH:~/.local/bin"
 mountpoint /mnt/gguf || sudo mount --mkdir -o ro /dev/mmcblk0p2 /mnt/gguf
 if pgrep llama-swap && brew update && brew outdated && brew upgrade && pkill llama-swap || ! pgrep llama-swap
@@ -14,6 +15,7 @@ dockcheck.sh -aFp
 EOF
 su - dietpi
 NONINTERACTIVE=1 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 brew tap mostlygeek/llama-swap
 brew install llama-swap
 mkdir -p ~/.local/bin ~/.config
