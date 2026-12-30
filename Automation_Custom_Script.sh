@@ -1,7 +1,7 @@
 set -e
 mkdir /var/lib/dietpi/dietpi-autostart
 install -m 755 /dev/stdin /var/lib/dietpi/dietpi-autostart/custom.sh << 'EOF'
-#!/bin/bash
+#!/bin/sh
 set -e
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 export PATH="$PATH:~/.local/bin"
