@@ -13,7 +13,7 @@ https://raw.githubusercontent.com/mag37/dockcheck/HEAD/dockcheck.sh
 do wget -N --no-if-modified-since -P /home/dietpi/.local/bin $url; done
 dockcheck.sh -aFp
 EOF
-sudo -i -u dietpi sh << 'EOF'
+sudo -i -u dietpi sh -e << 'EOF'
 NONINTERACTIVE=1 bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 brew tap mostlygeek/llama-swap
