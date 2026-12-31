@@ -15,7 +15,13 @@ dd bs=4M if=DietPi_NanoPiM6-ARMv8-Trixie.img of=/dev/mmcblk0 conv=fsync oflag=di
 mount --mkdir /dev/mmcblk0p2 /mnt/dietpisetup
 wget -qO- https://raw.githubusercontent.com/sidstuff/localllama/HEAD/dietpi.override | while IFS= read -r line
 do sed -i "s|^#\\?${line%%=*}=.*|$line|" /mnt/dietpisetup/dietpi.txt; done && umount /dev/mmcblk0p2
-echo "start=64G" | sfdisk --append /dev/mmcblk0
+```
+
+```sh
+e2fsck -f /dev/mmcblk0p1
+resize2fs /dev/mmcblk0p1 60G
+parted /dev/mmcblk0 resizepart 1 64GiB
+echo ",+,L" | sfdisk --append /dev/mmcblk0
 mkfs.f2fs -s 2 -i -O extra_attr,inode_checksum,sb_checksum /dev/mmcblk0p3
 mount --mkdir /dev/mmcblk0p3 /mnt/gguf && cd /mnt/gguf
 wget https://raw.githubusercontent.com/sidstuff/localllama/HEAD/SHA256SUMS
