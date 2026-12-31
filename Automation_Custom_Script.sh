@@ -1,8 +1,7 @@
 set -e
 mkdir /var/lib/dietpi/dietpi-autostart
 install -m 755 /dev/stdin /var/lib/dietpi/dietpi-autostart/custom.sh << 'EOF'
-#!/bin/sh
-set -e
+#!/bin/sh -e
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 export PATH="$PATH:/home/dietpi/.local/bin"
 mountpoint /mnt/gguf || sudo mount --mkdir -o ro /dev/mmcblk0p2 /mnt/gguf
