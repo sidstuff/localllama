@@ -17,6 +17,7 @@ sudo -i -u dietpi sh << 'EOF'
 NONINTERACTIVE=1 bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 brew tap mostlygeek/llama-swap
+brew trust mostlygeek/llama-swap
 brew install llama-swap
 mkdir -p ~/.local/bin ~/.config
 cd ~/.local/bin
