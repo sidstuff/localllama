@@ -48,7 +48,8 @@ macros:
   stop: docker stop ${MOODEL_ID}
 models:
   update:
-    cmd: sh /var/lib/dietpi/dietpi-autostart/custom.sh
+    cmd: sh /var/lib/dietpi/dietpi-autostart/custom.sh ${PORT}
+    checkEndpoint: "none"
   qwen4-35b-a3b:
     cmd: >
       ${llama} --spec-type draft-mtp,ngram-mod
