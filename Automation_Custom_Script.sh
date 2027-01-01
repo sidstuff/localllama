@@ -43,7 +43,7 @@ sendLoadingState: true
 logToStdout: "both"
 macros:
   llama: >
-    docker run --rm --name ${MODEL_ID} --env-file ~/llama.env -v /mnt/gguf:/gguf:ro -p ${PORT}:9931
+    docker run --rm --name ${MODEL_ID} --env-file /home/dietpi/llama.env -v /mnt/gguf:/gguf:ro -p ${PORT}:9931
     ghcr.io/ggml-org/llama.cpp:server --cpu-range 4-7 --cpu-strict 1
   stop: docker stop ${MOODEL_ID}
 models:
