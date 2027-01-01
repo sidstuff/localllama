@@ -22,12 +22,12 @@ e2fsck -f /dev/mmcblk0p1
 resize2fs /dev/mmcblk0p1 60G
 parted /dev/mmcblk0 resizepart 1 64GiB
 echo "64G,+,L" | sfdisk --append /dev/mmcblk0
-mkfs.f2fs -s 2 -i -O extra_attr,inode_checksum,sb_checksum /dev/mmcblk0p3
-mount --mkdir /dev/mmcblk0p3 /mnt/gguf && cd /mnt/gguf
+mkfs.f2fs -s 2 -i -O extra_attr,inode_checksum,sb_checksum /dev/mmcblk0p2
+mount --mkdir /dev/mmcblk0p2 /mnt/gguf && cd /mnt/gguf
 wget https://raw.githubusercontent.com/sidstuff/localllama/HEAD/SHA256SUMS
 cat SHA256SUMS | while read sha path; do case sha in \#*) continue ;; esac; loc=${path#*/*/}; repo=${path%/$loc}
 [ "$loc" ] && [ "$repo" ] && mkdir -p ${path##*/} && wget -P ${path##*/} hf.co/$repo/resolve/main/$loc; done
-sha256sum -c SHA256SUMS && cd ~ && umount /dev/mmcblk0p3
+sha256sum -c SHA256SUMS && cd ~ && umount /dev/mmcblk0p2
 ```
 
 ## RPi 4B
