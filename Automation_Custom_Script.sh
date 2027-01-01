@@ -4,9 +4,9 @@ install -o dietpi -g dietpi -m 755 /dev/stdin /var/lib/dietpi/dietpi-autostart/c
 #!/bin/sh -e
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 export PATH="$PATH:/home/dietpi/.local/bin"
-mountpoint /mnt/gguf || sudo mount --mkdir -o ro /dev/mmcblk1p2 /mnt/gguf
+mountpoint -q /mnt/gguf || sudo mount --mkdir -o ro /dev/mmcblk1p2 /mnt/gguf
 if pgrep llama-swap && brew update && brew outdated && brew upgrade && pkill llama-swap || ! pgrep llama-swap
-then docker stop $(docker ps -q); llama-swap --config /home/dietpi/.config/llama-swap.yaml & brew cleanup -s --prune=all & fi
+then docker ps -q | xargs -r docker stop; llama-swap --config /home/dietpi/.config/llama-swap.yaml & brew cleanup -s --prune=all & fi
 for url in https://github.com/regclient/regclient/releases/latest/download/regctl-linux-arm64 \
 https://raw.githubusercontent.com/mag37/dockcheck/HEAD/dockcheck.sh
 do wget -N --no-if-modified-since -P /home/dietpi/.local/bin $url; done
