@@ -1,4 +1,5 @@
 set -e
+usermod -aG docker dietpi
 mkdir /var/lib/dietpi/dietpi-autostart
 install -o dietpi -g dietpi -m 755 /dev/stdin /var/lib/dietpi/dietpi-autostart/custom.sh << 'EOF'
 #!/bin/sh -e
