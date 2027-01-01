@@ -40,6 +40,7 @@ su - dietpi -c "cat > ~/.config/llama-swap.yaml" << 'EOF'
 globalTTL: 0
 healthCheckTimeout: 1000
 sendLoadingState: true
+logToStdout: "both"
 macros:
   llama: >
     docker run --rm --name ${MODEL_ID} --env-file ~/llama.env -v /mnt/gguf:/gguf:ro -p ${PORT}:9931
