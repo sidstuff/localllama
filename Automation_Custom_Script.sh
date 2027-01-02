@@ -6,7 +6,7 @@ install -o dietpi -g dietpi -m 755 /dev/stdin /var/lib/dietpi/dietpi-autostart/c
 if pgrep llama-swap; then pkill llama-swap; fi
 docker ps -q | xargs -r docker stop
 eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
-if brew update && brew outdated && brew upgrade; then brew cleanup -s --prune=all & fi
+if brew update && brew outdated && brew upgrade -y; then brew cleanup -s --prune=all & fi
 mountpoint -q /mnt/gguf || sudo mount --mkdir -o ro /dev/mmcblk1p2 /mnt/gguf
 llama-swap --config /home/dietpi/.config/llama-swap.yaml
 EOF
